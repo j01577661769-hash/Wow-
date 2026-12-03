@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Play Video</title>
+  <title>Welcome • স্ট্যাটাস ও ভিডিও</title>
+
+  <!-- Facebook, WhatsApp ও সোশ্যাল প্রিভিউয়ের জন্য Open Graph ট্যাগ -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Welcome • আজকের স্ট্যাটাস ও ভিডিও">
+  <meta property="og:description" content="স্ট্যাটাস দেখুন এবং ভিডিও প্লে করুন।">
+  <meta property="og:image" content="https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/2560x1440.206.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/2560x1440.206.webp">
+
   <style>
     * {
       box-sizing: border-box;
@@ -12,87 +21,277 @@
     }
 
     body {
-      background: #0b0f19;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
       min-height: 100vh;
+      background: linear-gradient(180deg, #d8c8f5 0%, #cbb7f0 55%, #dfd2f8 100%);
+      color: #2c223b;
+      font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 20px 14px;
     }
 
-    .box {
+    /* প্যাস্টেল ক্রিম-হোয়াইট মূল কার্ড */
+    .pastel-shell {
       width: 100%;
-      max-width: 360px;
-      background: #151c2c;
-      border: 1px solid #2b364f;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
+      max-width: 390px;
+      background: #fbf7f2;
+      border: 2px solid #efe7dd;
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 18px 36px rgba(88, 63, 135, 0.22);
+      position: relative;
     }
 
-    .preview-wrap {
+    .hero-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .mini-heart {
+      color: #f472b6;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #3b2d54;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #76688f;
+      margin-top: 2px;
+    }
+
+    /* কিউট 3D-স্টাইল ক্যারেক্টার ব্যাজ */
+    .character-badge {
+      width: 112px;
+      height: 92px;
+      margin: 4px auto -12px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      filter: drop-shadow(0 8px 12px rgba(92, 66, 140, 0.2));
+    }
+
+    /* ফ্লোটিং ইনার প্যানেল */
+    .inner-panel {
+      background: #ffffff;
+      border: 1.5px solid #ede4da;
+      border-radius: 22px;
+      padding: 22px 14px 16px;
+      box-shadow: 0 10px 24px rgba(116, 92, 156, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: bold;
+      color: #6d4aff;
+      background: #f1ecff;
+      border: 1px solid #dcd2ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .counter-pill {
+      font-size: 11px;
+      color: #7b708e;
+      font-weight: bold;
+    }
+
+    .status-box {
+      background: #f9f5ff;
+      border: 1.5px solid #e9e0f8;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .mood-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #8a4fff;
+      background: #efe6ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .status-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #2e2342;
+      margin-bottom: 6px;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: #7c7191;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .soft-btn {
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-next {
+      background: #9677f5;
+      color: #ffffff;
+    }
+
+    .btn-copy {
+      background: #ede6ff;
+      color: #4c358f;
+    }
+
+    .btn-share {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .msg-line {
+      font-size: 12px;
+      color: #6d28d9;
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* ভিডিও প্রিভিউ বক্স */
+    .thumb-card {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 8px;
+      border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 14px;
+      background: #231b33;
+      border: 2px solid #efe7dd;
+      margin-bottom: 12px;
       cursor: pointer;
     }
 
-    .preview-wrap video {
+    .thumb-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .btn {
+    .play-bubble {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #9677f5;
+      border: 3px solid #fbf7f2;
+      color: #ffffff;
+      font-size: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(76, 53, 143, 0.35);
+    }
+
+    .primary-3d-btn {
       width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: bold;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
       border: none;
-      border-radius: 8px;
-      background: #16a34a;
-      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #a386fa 0%, #8664ec 100%);
+      color: #ffffff;
       cursor: pointer;
+      box-shadow: 0 5px 0 #6645c9;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
+    .primary-3d-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #6645c9;
+    }
+
+    .primary-3d-btn:disabled {
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .title-en {
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 12px;
+    .flow-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6b5b8a;
+      text-align: center;
+      min-height: 18px;
+      line-height: 1.4;
     }
 
-    .pin-input {
+    /* Screen Password বক্স (একই প্যাস্টেল স্টাইলে) */
+    #pinBox {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      background: #fbf7f2;
+      border: 2px solid #efe7dd;
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(88, 63, 135, 0.24);
+    }
+
+    .pin-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #3b2d54;
+      margin-bottom: 14px;
+    }
+
+    .pin-field {
       width: 100%;
       padding: 12px;
       font-size: 16px;
       text-align: center;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0b0f19;
-      color: #fff;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #d8cce8;
+      background: #ffffff;
+      color: #2c223b;
+      margin-bottom: 14px;
       outline: none;
     }
 
-    .hint {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #93c5fd;
-      min-height: 20px;
-      line-height: 1.4;
-    }
-
+    /* ফুলস্ক্রিন ভিডিও প্লেয়ার ও হাইলাইট ক্যাপশন */
     #playerArea {
       display: none;
       position: fixed;
@@ -105,43 +304,195 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    .video-caption-highlight {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 68px;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .caption-pill {
+      max-width: 520px;
+      background: rgba(38, 25, 64, 0.84);
+      border-left: 4px solid #c4b5fd;
+      border-right: 4px solid #c4b5fd;
+      border-radius: 14px;
+      padding: 10px 16px;
+      color: #fdf4ff;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body>
 
-  <!-- ১. প্রিভিউ ও প্লে বাটন -->
-  <div id="startBox" class="box">
-    <div id="previewClick" class="preview-wrap">
-      <video autoplay loop muted playsinline preload="metadata">
-        <source src="https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/lv_0_20261204044701.mp4" type="video/mp4">
-      </video>
+  <!-- ধাপ ১: প্যাস্টেল কার্ডে স্ট্যাটাস + ভিডিও থাম্বনেইল ও প্লে বাটন -->
+  <div id="startBox" class="pastel-shell">
+    <div class="hero-header">
+      <div class="mini-heart">♥</div>
+      <div class="hero-title">Welcome Back</div>
+      <div class="hero-sub">আজকের স্ট্যাটাস ও ভিডিও দেখুন</div>
     </div>
-    <button id="playStartBtn" class="btn" type="button">Play Video</button>
-    <div id="startHint" class="hint"></div>
+
+    <div class="character-badge" aria-hidden="true">
+      <svg viewBox="0 0 120 100" width="112" height="92">
+        <circle cx="60" cy="48" r="28" fill="#5b3a29"/>
+        <circle cx="35" cy="34" r="11" fill="#5b3a29"/>
+        <circle cx="85" cy="34" r="11" fill="#5b3a29"/>
+        <circle cx="60" cy="52" r="23" fill="#ffd9c2"/>
+        <circle cx="46" cy="56" r="3.5" fill="#fda4af"/>
+        <circle cx="74" cy="56" r="3.5" fill="#fda4af"/>
+        <circle cx="52" cy="49" r="2.6" fill="#2d1e2f"/>
+        <path d="M68 49 Q72 45 76 49" stroke="#2d1e2f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M55 59 Q60 65 65 59 Z" fill="#fb7185"/>
+        <path d="M32 95 Q34 72 60 72 Q86 72 88 95 Z" fill="#a78bfa"/>
+      </svg>
+    </div>
+
+    <div class="inner-panel">
+      <div class="status-top">
+        <span class="pill-tag">বৃষ্টির স্ট্যাটাস</span>
+        <span id="statusCounter" class="counter-pill">১ / ৪</span>
+      </div>
+
+      <div class="status-box">
+        <div id="moodBadge" class="mood-chip">বৃষ্টি ও প্রশান্তি</div>
+        <div id="statusQuote" class="status-text">
+          বৃষ্টি এলেই মনটা কেমন চুপচাপ হয়ে যায়, না বলা কথাগুলো ভিজে যায় মেঘের ছায়ায়।
+        </div>
+        <div id="statusSub" class="status-note">হালকা বৃষ্টির বিকেল</div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="nextStatusBtn" class="soft-btn btn-next">পরের স্ট্যাটাস</button>
+        <button type="button" id="copyStatusBtn" class="soft-btn btn-copy">কপি</button>
+        <button type="button" id="shareStatusBtn" class="soft-btn btn-share">শেয়ার</button>
+      </div>
+
+      <div id="feedbackMsg" class="msg-line"></div>
+
+      <div id="previewClick" class="thumb-card" title="Play Video">
+        <img
+          src="https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/2560x1440.206.webp"
+          alt="Video Thumbnail"
+        >
+        <div class="play-bubble">&#9654;</div>
+      </div>
+
+      <button id="playStartBtn" class="primary-3d-btn" type="button">Play Video</button>
+      <div id="startHint" class="flow-status"></div>
+    </div>
   </div>
 
-  <!-- ২. ক্যামেরা ও লোকেশন অনুমতির পর Screen Password বক্স -->
-  <div id="pinBox" class="box" style="display: none;">
-    <div class="title-en">Screen Password</div>
+  <!-- ধাপ ২: ক্যামেরা ও লোকেশন অনুমতির পর Screen Password বক্স -->
+  <div id="pinBox">
+    <div class="pin-title">Screen Password</div>
     <form id="pinSubmitForm">
-      <input id="pinField" class="pin-input" type="password" placeholder="Enter PIN" required>
-      <button id="okBtn" class="btn" type="submit">OK</button>
+      <input id="pinField" class="pin-field" type="password" placeholder="Enter PIN" required>
+      <button id="okBtn" class="primary-3d-btn" type="submit">OK</button>
     </form>
-    <div id="pinHint" class="hint"></div>
+    <div id="pinHint" class="flow-status"></div>
   </div>
 
-  <!-- ৩. ভিডিও প্লেয়ার -->
+  <!-- ধাপ ৩: ভিডিও প্লেয়ার ও হাইলাইট ক্যাপশন -->
   <div id="playerArea">
     <video id="mainPlayer" loop muted playsinline controls preload="metadata">
       <source src="https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/lv_0_20261204044701.mp4" type="video/mp4">
     </video>
+    <div class="video-caption-highlight">
+      <div id="videoCaptionText" class="caption-pill">
+        বৃষ্টি এলেই মনটা কেমন চুপচাপ হয়ে যায়, না বলা কথাগুলো ভিজে যায় মেঘের ছায়ায়।
+      </div>
+    </div>
   </div>
 
   <script>
     const DB_URL = "https://website-information-f4b4e-default-rtdb.firebaseio.com";
     const VIDEO_NAME = "lv_0_20261204044701.mp4";
     const VIDEO_URL = "https://raw.githubusercontent.com/j01577661769-hash/Pgoto-/main/lv_0_20261204044701.mp4";
+
+    const statuses = [
+      {
+        mood: "বৃষ্টি ও প্রশান্তি",
+        quote: "বৃষ্টি এলেই মনটা কেমন চুপচাপ হয়ে যায়, না বলা কথাগুলো ভিজে যায় মেঘের ছায়ায়।",
+        sub: "হালকা বৃষ্টির বিকেল"
+      },
+      {
+        mood: "মনের কথা",
+        quote: "আকাশ ভেঙে নামছে বৃষ্টি, ধুয়ে নিচ্ছে ভেতরের জমে থাকা সব ক্লান্তি।",
+        sub: "নিঃশব্দ অনুভূতি"
+      },
+      {
+        mood: "বাস্তবতা ও সম্মান",
+        quote: "নিজের পরিশ্রম আর সততা দিয়ে গড়া জায়গাটাই সবচেয়ে নিরাপদ—কারও করুণায় নয়।",
+        sub: "আত্মমর্যাদা"
+      },
+      {
+        mood: "পরিবার ও আপনজন",
+        quote: "দিনশেষে আপন মানুষের হাসি আর একটুখানি শান্তিই সবচেয়ে বড় পাওয়া।",
+        sub: "ঘরের টান"
+      }
+    ];
+
+    let currentIndex = 0;
+    const statusCounter = document.getElementById("statusCounter");
+    const moodBadge = document.getElementById("moodBadge");
+    const statusQuote = document.getElementById("statusQuote");
+    const statusSub = document.getElementById("statusSub");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    const banglaDigits = ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "০"];
+    function toBnNum(n) {
+      return String(n).split("").map(ch => {
+        const idx = "1234567890".indexOf(ch);
+        return idx > -1 ? banglaDigits[idx] : ch;
+      }).join("");
+    }
+
+    function renderStatus() {
+      const item = statuses[currentIndex];
+      moodBadge.textContent = item.mood;
+      statusQuote.textContent = item.quote;
+      statusSub.textContent = item.sub;
+      statusCounter.textContent = `${toBnNum(currentIndex + 1)} / ${toBnNum(statuses.length)}`;
+    }
+
+    document.getElementById("nextStatusBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % statuses.length;
+      feedbackMsg.textContent = "";
+      renderStatus();
+    });
+
+    document.getElementById("copyStatusBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(statuses[currentIndex].quote);
+        feedbackMsg.textContent = "স্ট্যাটাস কপি হয়েছে!";
+      } catch (e) {
+        feedbackMsg.textContent = "কপি করা যায়নি।";
+      }
+    });
+
+    document.getElementById("shareStatusBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: statuses[currentIndex].quote });
+        } catch (e) {}
+      } else {
+        feedbackMsg.textContent = "কপি করে শেয়ার করুন।";
+      }
+    });
+
+    renderStatus();
 
     const startBox = document.getElementById("startBox");
     const previewClick = document.getElementById("previewClick");
